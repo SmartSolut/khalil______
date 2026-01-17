@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analysis Exam Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .university-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question h2 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .data-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .solution {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .solution h3 {
+            color: #17a2b8;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .step {
+            margin: 15px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #17a2b8;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #17a2b8;
+            margin-bottom: 8px;
+        }
+
+        .formula {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            border: 2px solid #ffc107;
+        }
+
+        .result {
+            background: #d4edda;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            font-weight: bold;
+            color: #155724;
+            text-align: center;
+        }
+
+        .definition-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .definition-list li {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+
+        .definition-list li strong {
+            color: #667eea;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .note {
+            background: #ffe6e6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+                <h1>Data Analysis Final Exam - Solutions</h1>
+                <div class="university-info">
+                <p>Republic of Yemen - Al-Saeeda University</p>
+                <p>Faculty of Engineering and Information Technology - Department of Information Technology</p>
+                <p>Third Level - Academic Year 1445 AH / 2023-2024 AD</p>
+            </div>
+        </div>
+
+        <!-- السؤال الأول -->
+        <div class="question">
+            <h2>
+                <span class="question-number">1</span>
+                Information Gain Calculation
+            </h2>
+            <div class="question-text">
+                <p>Given the following data set:</p>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Record</th>
+                            <th>A</th>
+                            <th>B</th>
+                            <th>C</th>
+                            <th>Class</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>+</td></tr>
+                        <tr><td>2</td><td>0</td><td>0</td><td>1</td><td>-</td></tr>
+                        <tr><td>3</td><td>0</td><td>1</td><td>1</td><td>-</td></tr>
+                        <tr><td>4</td><td>0</td><td>1</td><td>1</td><td>-</td></tr>
+                        <tr><td>5</td><td>0</td><td>0</td><td>1</td><td>+</td></tr>
+                        <tr><td>6</td><td>1</td><td>0</td><td>1</td><td>+</td></tr>
+                        <tr><td>7</td><td>1</td><td>0</td><td>1</td><td>-</td></tr>
+                        <tr><td>8</td><td>1</td><td>0</td><td>1</td><td>-</td></tr>
+                        <tr><td>9</td><td>1</td><td>0</td><td>1</td><td>+</td></tr>
+                        <tr><td>10</td><td>1</td><td>0</td><td>1</td><td>+</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>Compute: Information_gain(C)?</strong></p>
+            </div>
+
+            <div class="solution">
+                <h3>Solution:</h3>
+                
+                <div class="step">
+                    <div class="step-title">Step 1: Calculate Overall Entropy (Entropy(S))</div>
+                    <p>Total number of records = 10</p>
+                    <p>Records with Class = + : 5</p>
+                    <p>Records with Class = - : 5</p>
+                    <div class="formula">
+                        Entropy(S) = -p(+)log₂(p(+)) - p(-)log₂(p(-))<br>
+                        Entropy(S) = -(5/10)log₂(5/10) - (5/10)log₂(5/10)<br>
+                        Entropy(S) = -0.5 × (-1) - 0.5 × (-1)<br>
+                        Entropy(S) = 0.5 + 0.5 = <strong>1.0</strong>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">Step 2: Calculate Entropy for each value of C</div>
+                    
+                    <p><strong>When C = 0:</strong></p>
+                    <p>Number of records = 1 (Only Record 1)</p>
+                    <p>Class = + : 1, Class = - : 0</p>
+                    <div class="formula">
+                        Entropy(S₀) = -(1/1)log₂(1/1) - (0/1)log₂(0/1)<br>
+                        Entropy(S₀) = -1 × 0 - 0 = <strong>0</strong>
+                    </div>
+
+                    <p><strong>When C = 1:</strong></p>
+                    <p>Number of records = 9 (Records 2-10)</p>
+                    <p>Class = + : 4 (Records 5,6,9,10)</p>
+                    <p>Class = - : 5 (Records 2,3,4,7,8)</p>
+                    <div class="formula">
+                        Entropy(S₁) = -(4/9)log₂(4/9) - (5/9)log₂(5/9)<br>
+                        Entropy(S₁) = -(0.444) × (-1.170) - (0.556) × (-0.847)<br>
+                        Entropy(S₁) = 0.519 + 0.471 = <strong>0.990</strong>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">Step 3: Calculate Information Gain</div>
+                    <div class="formula">
+                        Gain(S, C) = Entropy(S) - Σ (|Sᵥ|/|S|) × Entropy(Sᵥ)<br><br>
+                        Gain(S, C) = 1.0 - [(1/10) × 0 + (9/10) × 0.990]<br>
+                        Gain(S, C) = 1.0 - [0 + 0.891]<br>
+                        Gain(S, C) = 1.0 - 0.891 = <strong>0.109</strong>
+                    </div>
+                </div>
+
+                <div class="result">
+                    Information Gain(C) = 0.109
+                </div>
+            </div>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="question">
+            <h2>
+                <span class="question-number">2</span>
+                Definitions and Differentiation
+            </h2>
+            <div class="question-text">
+                <p><strong>(a) Define the following terms:</strong></p>
+                <ul class="definition-list">
+                    <li>
+                        <strong>(i) Interestingness measures:</strong><br>
+                        These are metrics used to evaluate the quality and value of patterns and rules discovered in the data mining process. These measures help identify important and relevant patterns from among a large number of potential patterns. Examples of these measures include: Support, Confidence, Lift, and Conviction.
+                    </li>
+                    <li>
+                        <strong>(ii) Apriori closure property:</strong><br>
+                        The closure property in the Apriori algorithm states that: if an itemset is large (frequent), then all its subsets must also be large. Conversely, if any subset of an itemset is not large, then the itemset itself cannot be large. This property allows the Apriori algorithm to reduce the search for large itemsets.
+                    </li>
+                    <li>
+                        <strong>(iii) Clustering:</strong><br>
+                        It is an unsupervised learning technique that groups similar data into clusters based on similarity in characteristics. The goal is to partition data into groups such that data within each group are more similar to each other than to data in other groups.
+                    </li>
+                </ul>
+
+                <p><strong>(b) Differentiate between:</strong></p>
+                
+                <div class="step">
+                    <div class="step-title">(i) Data Mining and KDD</div>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Data Mining</th>
+                                <th>KDD (Knowledge Discovery in Databases)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>It is a part of the KDD process</td>
+                                <td>It is the complete process of knowledge discovery</td>
+                            </tr>
+                            <tr>
+                                <td>Focuses on applying machine learning algorithms</td>
+                                <td>Includes all stages from cleaning to interpretation</td>
+                            </tr>
+                            <tr>
+                                <td>One stage of the process</td>
+                                <td>Multi-stage process including: cleaning, integration, selection, transformation, mining, evaluation, presentation</td>
+                            </tr>
+                            <tr>
+                                <td>Goal: Extract patterns</td>
+                                <td>Goal: Discover useful and applicable knowledge</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">(ii) Predictive and Descriptive Models</div>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Predictive Models</th>
+                                <th>Descriptive Models</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Used to predict future values</td>
+                                <td>Used to describe current data</td>
+                            </tr>
+                            <tr>
+                                <td>Based on historical data for prediction</td>
+                                <td>Based on analysis of current data</td>
+                            </tr>
+                            <tr>
+                                <td>Examples: Classification, Regression</td>
+                                <td>Examples: Clustering, Association Rules</td>
+                            </tr>
+                            <tr>
+                                <td>Goal: Predict a value or class</td>
+                                <td>Goal: Understand patterns and relationships</td>
+                            </tr>
+                            <tr>
+                                <td>Used in: Financial forecasting, Weather prediction</td>
+                                <td>Used in: Market analysis, Pattern discovery</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="question">
+            <h2>
+                <span class="question-number">3</span>
+                Confidence Values for Rules
+            </h2>
+            <div class="question-text">
+                <p>Let c1, c2, and c3 be the confidence values of the rules {p}→{q}, {p}→{q, r}, and {p, r}→{q}, respectively. If we assume that c1, c2, and c3 have different values.</p>
+                <p><strong>Which rule has the highest confidence? Justify?</strong></p>
+            </div>
+
+            <div class="solution">
+                <h3>Solution:</h3>
+                
+                <div class="step">
+                    <div class="step-title">Analysis of Rules:</div>
+                    <p><strong>Rule 1:</strong> {p} → {q}</p>
+                    <div class="formula">
+                        c1 = Confidence({p}→{q}) = Support({p, q}) / Support({p})
+                    </div>
+
+                    <p><strong>Rule 2:</strong> {p} → {q, r}</p>
+                    <div class="formula">
+                        c2 = Confidence({p}→{q, r}) = Support({p, q, r}) / Support({p})
+                    </div>
+
+                    <p><strong>Rule 3:</strong> {p, r} → {q}</p>
+                    <div class="formula">
+                        c3 = Confidence({p, r}→{q}) = Support({p, q, r}) / Support({p, r})
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">Comparison:</div>
+                    <p>From Support properties:</p>
+                    <ul>
+                        <li>Support({p, q, r}) ≤ Support({p, q})</li>
+                        <li>Support({p, r}) ≤ Support({p})</li>
+                    </ul>
+
+                    <p><strong>Comparing c1 and c2:</strong></p>
+                    <div class="formula">
+                        c1 = Support({p, q}) / Support({p})<br>
+                        c2 = Support({p, q, r}) / Support({p})<br>
+                        Since Support({p, q, r}) ≤ Support({p, q})<br>
+                        Therefore: <strong>c1 ≥ c2</strong>
+                    </div>
+
+                    <p><strong>Comparing c2 and c3:</strong></p>
+                    <div class="formula">
+                        c2 = Support({p, q, r}) / Support({p})<br>
+                        c3 = Support({p, q, r}) / Support({p, r})<br>
+                        Since Support({p, r}) ≤ Support({p})<br>
+                        Therefore: <strong>c3 ≥ c2</strong>
+                    </div>
+
+                    <p><strong>Comparing c1 and c3:</strong></p>
+                    <p>Since:</p>
+                    <ul>
+                        <li>Support({p, q}) ≥ Support({p, q, r}) (monotonicity property)</li>
+                        <li>Support({p}) ≥ Support({p, r}) (monotonicity property)</li>
+                    </ul>
+                    <div class="formula">
+                        c1 = Support({p, q}) / Support({p})<br>
+                        c3 = Support({p, q, r}) / Support({p, r})<br>
+                        Where Support({p, q}) ≥ Support({p, q, r})<br>
+                        And Support({p}) ≥ Support({p, r})<br>
+                        But c3 = Support({p, q, r}) / Support({p, r})<br>
+                        And Support({p, r}) ≤ Support({p})<br>
+                        Therefore: <strong>c1 ≥ c3</strong>
+                    </div>
+                </div>
+
+                <div class="result">
+                    <strong>Result:</strong> Rule {p} → {q} (c1) has the highest confidence because:<br>
+                    1. c1 ≥ c2 (because Support({p, q}) ≥ Support({p, q, r}) and denominators are equal)<br>
+                    2. c1 ≥ c3 (because Support({p, q}) ≥ Support({p, q, r}) and Support({p}) ≥ Support({p, r}))<br>
+                    <span class="highlight">Rule {p} → {q} has the highest confidence</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- السؤال الرابع -->
+        <div class="question">
+            <h2>
+                <span class="question-number">4</span>
+                Confusion Matrix and Association Rules
+            </h2>
+            <div class="question-text">
+                <p><strong>(a) Write: 2-classes confusion matrix?</strong></p>
+                <p><strong>(b) What is the maximum number of itemsets can be extracted? With 10-itemsets. How many association rules can be generated using Apriori algorithm?</strong></p>
+            </div>
+
+            <div class="solution">
+                <h3>Solution:</h3>
+                
+                <div class="step">
+                    <div class="step-title">(a) 2-classes Confusion Matrix:</div>
+                    <table class="data-table" style="max-width: 400px; margin: 20px auto;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Predicted: Positive</th>
+                                <th>Predicted: Negative</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Actual: Positive</strong></td>
+                                <td>True Positive (TP)</td>
+                                <td>False Negative (FN)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actual: Negative</strong></td>
+                                <td>False Positive (FP)</td>
+                                <td>True Negative (TN)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="note" style="margin-top: 15px;">
+                        <strong>Component Explanation:</strong><br>
+                        • <strong>TP (True Positive):</strong> Number of positive cases correctly predicted<br>
+                        • <strong>TN (True Negative):</strong> Number of negative cases correctly predicted<br>
+                        • <strong>FP (False Positive):</strong> Number of negative cases incorrectly predicted as positive (Type I Error)<br>
+                        • <strong>FN (False Negative):</strong> Number of positive cases incorrectly predicted as negative (Type II Error)
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-title">(b) Calculate number of Itemsets and Association Rules:</div>
+                    
+                    <p><strong>1. Maximum number of Itemsets with 10 items:</strong></p>
+                    <div class="formula">
+                        Number of possible Itemsets = 2ⁿ - 1<br>
+                        Where n = number of items<br>
+                        Number of Itemsets = 2¹⁰ - 1 = 1024 - 1 = <strong>1,023 itemsets</strong>
+                    </div>
+                    <p>This includes all possible combinations from 1-item to 10-items.</p>
+
+                    <p><strong>2. Number of possible Association Rules:</strong></p>
+                    <p>To calculate the number of possible rules from a given itemset, we use:</p>
+                    <div class="formula">
+                        Number of rules from itemset of size k = 2ᵏ - 2<br>
+                        (We subtract 2 because we exclude empty rules)
+                    </div>
+
+                    <p>Since we have 10 items, we need to calculate rules from all itemsets:</p>
+                    <div class="formula">
+                        Total number of rules = Σ (C(n,k) × (2ᵏ - 2))<br>
+                        Where k from 2 to n<br>
+                        C(n,k) = number of itemsets of size k
+                    </div>
+
+                    <p><strong>Simplified calculation:</strong></p>
+                    <p>For each itemset of size k, we can create 2ᵏ - 2 rules.</p>
+                    <p>Number of itemsets of size k = C(10, k)</p>
+                    
+                    <div class="formula">
+                        Number of rules = Σ [C(10,k) × (2ᵏ - 2)]<br>
+                        Where k = 2, 3, 4, ..., 10
+                    </div>
+
+                    <p><strong>Approximate calculation:</strong></p>
+                    <div class="formula">
+                        Number of rules ≈ 3ⁿ - 2ⁿ⁺¹ + 1<br>
+                        Number of rules ≈ 3¹⁰ - 2¹¹ + 1<br>
+                        Number of rules ≈ 59049 - 2048 + 1 = <strong>57,002 rules</strong>
+                    </div>
+                </div>
+
+                <div class="result">
+                    <strong>Results:</strong><br>
+                    • Maximum number of Itemsets = <strong>1,023 itemsets</strong><br>
+                    • Number of possible Association Rules ≈ <strong>57,002 rules</strong>
+                </div>
+
+                <div class="note">
+                    <strong>Note:</strong> In practice, the Apriori algorithm does not generate all possible rules, but only rules that meet a minimum Support and Confidence threshold.
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <p style="font-size: 18px; color: #667eea; font-weight: bold;">Good Luck! 🍀</p>
+        </div>
+    </div>
+</body>
+</html>
